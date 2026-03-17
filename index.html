@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailReels - Professional AI Video Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    
+    :root {
+      --primary: #5B4FFF;
+      --primary-dark: #4A3FE8;
+      --secondary: #7C3AED;
+      --accent: #EC4899;
+      --success: #10B981;
+      --dark: #0A0A0F;
+      --gray-950: #0F0F14;
+      --gray-900: #18181B;
+      --gray-800: #27272A;
+      --gray-700: #3F3F46;
+      --gray-600: #52525B;
+      --gray-500: #71717A;
+      --gray-100: #F4F4F5;
+      --light: #FAFAFA;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(-45deg, #FBBF24, #FB923C, #EC4899, #A855F7, #7C3AED);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: var(--dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    /* Animated gradient */
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Ensure content is above background */
+    #app {
+      position: relative;
+      z-index: 10;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    /* Premium gradient background with mesh effect */
+    .gradient-bg {
+      position: relative;
+      background: linear-gradient(135deg, #5B4FFF 0%, #7C3AED 50%, #EC4899 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes gradient-shift {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
+
+    /* Glassmorphism effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(10, 10, 15, 0.6);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Premium card with depth */
+    .premium-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.05),
+        0 4px 6px -1px rgba(0, 0, 0, 0.03),
+        0 10px 15px -3px rgba(0, 0, 0, 0.05),
+        0 0 60px -15px rgba(91, 79, 255, 0.15);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .premium-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.05),
+        0 8px 12px -2px rgba(0, 0, 0, 0.05),
+        0 20px 25px -5px rgba(0, 0, 0, 0.08),
+        0 0 80px -20px rgba(91, 79, 255, 0.25);
+    }
+
+    /* Style cards with sophisticated hover */
+    .style-card {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      border: 1.5px solid #E4E4E7;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .style-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .style-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .style-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 
+        0 0 0 1px rgba(91, 79, 255, 0.1),
+        0 8px 16px -4px rgba(91, 79, 255, 0.2);
+    }
+
+    .style-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(91, 79, 255, 0.03) 0%, rgba(124, 58, 237, 0.03) 100%);
+      box-shadow: 
+        0 0 0 1px var(--primary),
+        0 0 0 4px rgba(91, 79, 255, 0.1),
+        0 8px 16px -4px rgba(91, 79, 255, 0.15);
+    }
+
+    /* Premium button with shimmer effect */
+    .btn-premium {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border: none;
+      box-shadow: 
+        0 4px 12px rgba(91, 79, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .btn-premium::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+      );
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 20px rgba(91, 79, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-premium:active {
+      transform: translateY(0);
+    }
+
+    /* Input with premium focus state */
+    .premium-input {
+      transition: all 0.3s ease;
+      border: 1.5px solid #E4E4E7;
+      background: white;
+    }
+
+    .premium-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 
+        0 0 0 3px rgba(91, 79, 255, 0.1),
+        0 1px 2px rgba(0, 0, 0, 0.05);
+      background: white;
+    }
+
+    /* Progress bar with glow */
+    .progress-bar {
+      position: relative;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      background-size: 200% 100%;
+      animation: progressFlow 2s ease infinite;
+    }
+
+    @keyframes progressFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .progress-glow {
+      box-shadow: 
+        0 0 20px rgba(91, 79, 255, 0.5),
+        0 0 40px rgba(91, 79, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Smooth animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+    /* Spinner with gradient */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    /* Badge with subtle animation */
+    .badge {
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(91, 79, 255, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(91, 79, 255, 0); }
+    }
+
+    /* Feature card hover effect */
+    .feature-card {
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Mesh gradient background for hero */
+    .mesh-gradient {
+      background: 
+        radial-gradient(at 0% 0%, rgba(91, 79, 255, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F4F4F5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .font-display {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Premium icon containers */
+    .icon-container {
+      background: linear-gradient(135deg, rgba(91, 79, 255, 0.1) 0%, rgba(124, 58, 237, 0.08) 100%);
+      transition: all 0.3s ease;
+    }
+
+    .icon-container:hover {
+      background: linear-gradient(135deg, rgba(91, 79, 255, 0.15) 0%, rgba(124, 58, 237, 0.12) 100%);
+      transform: scale(1.05);
+    }
+
+    /* Video Type Tabs */
+    .tab-button {
+      position: relative;
+      padding: 1.5rem 2rem;
+      border-radius: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid transparent;
+      background: white;
+    }
+
+    .tab-button:hover {
+      border-color: rgba(124, 58, 237, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -4px rgba(124, 58, 237, 0.15);
+    }
+
+    .tab-button.active {
+      border-color: #7C3AED;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.03) 0%, rgba(236, 72, 153, 0.03) 100%);
+      box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.25), 0 0 0 4px rgba(124, 58, 237, 0.1);
+    }
+
+    .tab-button.active::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: linear-gradient(135deg, #7C3AED, #EC4899);
+      border-radius: 1.6rem;
+      z-index: -1;
+      opacity: 0.15;
+      filter: blur(8px);
+    }
+
+    .tab-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: white;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import React, { useState, useEffect } from 'https://esm.sh/react@18.2.0';
+    import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+
+    // ============================================
+    // SUPABASE INITIALIZATION
+    // ============================================
+    // TODO: Replace with your actual Supabase credentials
+    const SUPABASE_URL = 'https://xlsgxclzfxnmasvczsfi.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_sYmlodzSS0G2vNS5jOoLdA_v8amqUbe';
+    
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const VideoForge = () => {
+      // Auth State
+      const [user, setUser] = useState(null);
+      const [userProfile, setUserProfile] = useState(null);
+      const [showAuth, setShowAuth] = useState(false);
+      const [authMode, setAuthMode] = useState('signin'); // 'signin' or 'signup'
+      const [authEmail, setAuthEmail] = useState('');
+      const [authPassword, setAuthPassword] = useState('');
+      const [authLoading, setAuthLoading] = useState(false);
+      
+      // App State
+      const [amazonUrl, setAmazonUrl] = useState('');
+      const [videoType, setVideoType] = useState('single'); // 'single' or 'bundle'
+      const [klingVersion, setKlingVersion] = useState('2.5'); // '2.5' or '3.0'
+      const [selectedStyle, setSelectedStyle] = useState('');
+      const [isProcessing, setIsProcessing] = useState(false);
+      const [progress, setProgress] = useState(0);
+      const [currentStep, setCurrentStep] = useState('');
+      const [videoUrl, setVideoUrl] = useState('');
+      const [error, setError] = useState('');
+
+      // Check authentication on mount
+      useEffect(() => {
+        supabase.auth.getSession().then(({ data: { session } }) => {
+          setUser(session?.user ?? null);
+          if (session?.user) loadUserProfile(session.user.id);
+        });
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+          setUser(session?.user ?? null);
+          if (session?.user) loadUserProfile(session.user.id);
+          else setUserProfile(null);
+        });
+
+        return () => subscription.unsubscribe();
+      }, []);
+
+      // Load user profile with credits
+      const loadUserProfile = async (userId) => {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .single();
+        
+        if (data) setUserProfile(data);
+        if (error) console.error('Error loading profile:', error);
+      };
+
+      // Sign up
+      const handleSignUp = async (e) => {
+        e.preventDefault();
+        setAuthLoading(true);
+        setError('');
+        
+        const { data, error } = await supabase.auth.signUp({
+          email: authEmail,
+          password: authPassword,
+        });
+        
+        setAuthLoading(false);
+        
+        if (error) {
+          setError(error.message);
+        } else {
+          // Close modal - user is automatically logged in
+          setShowAuth(false);
+          setAuthEmail('');
+          setAuthPassword('');
+        }
+      };
+
+      // Sign in
+      const handleSignIn = async (e) => {
+        e.preventDefault();
+        setAuthLoading(true);
+        setError('');
+        
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: authEmail,
+          password: authPassword,
+        });
+        
+        setAuthLoading(false);
+        
+        if (error) {
+          setError(error.message);
+        } else {
+          setShowAuth(false);
+        }
+      };
+
+      // Sign out
+      const handleSignOut = async () => {
+        await supabase.auth.signOut();
+        setUser(null);
+        setUserProfile(null);
+      };
+
+      // Calculate credits based on selection
+      const calculateCredits = () => {
+        const base = videoType === 'single' ? 10 : 20;
+        const premium = klingVersion === '3.0' ? (videoType === 'single' ? 5 : 10) : 0;
+        return base + premium;
+      };
+
+      const videoStyles = [
+        {
+          id: 'ugc',
+          name: 'UGC Style',
+          icon: '📱',
+          tagline: 'Authentic Content',
+          description: 'User-generated feel with genuine, relatable storytelling',
+          features: ['Handheld aesthetic', 'Natural lighting', 'Real-world context'],
+          exampleVideoUrl_2_5: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773684624/jiwhtd06l2qkpgsrwlli.mp4',
+          exampleVideoUrl_3_0: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773688275/uafnkguriwzj4kayrk1w.mp4'
+        },
+        {
+          id: 'cinematic',
+          name: 'Cinematic',
+          icon: '🎬',
+          tagline: 'Premium Production',
+          description: 'Hollywood-grade quality with dramatic visual storytelling',
+          features: ['4K quality', 'Dynamic angles', 'Color grading'],
+          exampleVideoUrl_2_5: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773685963/bolvwtbyhjq6dsh1cx2m.mp4',
+          exampleVideoUrl_3_0: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773716387/u5p6d6cq1euyf8q9voki.mp4'
+        },
+        {
+          id: 'explainer',
+          name: 'Explainer',
+          icon: '💡',
+          tagline: 'Clear & Engaging',
+          description: 'Professional presentation focused on product benefits',
+          features: ['Clean layout', 'Feature callouts', 'Professional voice'],
+          exampleVideoUrl_2_5: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773685386/spvfgiutq1zeh38w9vvs.mp4',
+          exampleVideoUrl_3_0: 'https://res.cloudinary.com/dvoqn12u5/video/upload/v1773713817/finzs1pkwwblist7tssc.mp4'
+        }
+      ];
+
+      const validateAmazonUrl = (url) => {
+        const amazonPattern = /amazon\.(com|ca|co\.uk|de|fr|it|es|co\.jp|in|com\.br|com\.mx|com\.au)/i;
+        return amazonPattern.test(url);
+      };
+
+      // ✅ LIVE n8n webhook
+      const N8N_WEBHOOK = 'https://n8n.srv1142589.hstgr.cloud/webhook/scrape-product';
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+
+        // Check if user is authenticated
+        if (!user) {
+          setError('Please sign in or create an account to generate videos. Get 50 free credits!');
+          setShowAuth(true);
+          return;
+        }
+
+        // Check if user has enough credits
+        const creditsNeeded = calculateCredits();
+        if (userProfile && userProfile.credits < creditsNeeded) {
+          setError(`Insufficient credits. You need ${creditsNeeded} credits but only have ${userProfile.credits}.`);
+          return;
+        }
+
+        if (!amazonUrl) {
+          setError('Amazon link needed');
+          return;
+        }
+        if (!validateAmazonUrl(amazonUrl)) {
+          setError('Please enter a valid Amazon product URL');
+          return;
+        }
+        if (videoType === 'single' && !selectedStyle) {
+          setError('Please select a video style');
+          return;
+        }
+
+        setIsProcessing(true);
+        setProgress(0);
+        setVideoUrl('');
+
+        try {
+          // Step 1: Scraping Amazon (fast)
+          setProgress(5);
+          setCurrentStep('🔍 Scraping Amazon product page...');
+          await new Promise(resolve => setTimeout(resolve, 400));
+
+          setProgress(12);
+          setCurrentStep('📸 Extracting product images...');
+          await new Promise(resolve => setTimeout(resolve, 500));
+
+          setProgress(18);
+          setCurrentStep('🎨 Selecting best product image...');
+          await new Promise(resolve => setTimeout(resolve, 300));
+
+          // Start the actual API call
+          const responsePromise = fetch(N8N_WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              amazonUrl, 
+              style: selectedStyle,
+              videoType: videoType,        // 'single' or 'bundle'
+              klingVersion: klingVersion   // '2.5' or '3.0'
+            })
+          });
+
+          // Simulate realistic progress while waiting for API response
+          // This runs in parallel with the actual API call
+          const progressSteps = [
+            { progress: 25, step: '🤖 Analyzing image with AI...', delay: 3000 },
+            { progress: 32, step: '✨ Transforming to ' + selectedStyle.toUpperCase() + ' style...', delay: 8000 },
+            { progress: 45, step: '🎬 Processing transformation...', delay: 12000 },
+            { progress: 58, step: '🎥 Creating video with Kling AI...', delay: 25000 },
+            { progress: 72, step: '🎬 Rendering video frames...', delay: 40000 },
+            { progress: 85, step: '☁️ Uploading to cloud storage...', delay: 60000 }
+          ];
+
+          // Update progress gradually while waiting
+          let currentStepIndex = 0;
+          const progressInterval = setInterval(() => {
+            if (currentStepIndex < progressSteps.length) {
+              const step = progressSteps[currentStepIndex];
+              setProgress(step.progress);
+              setCurrentStep(step.step);
+              currentStepIndex++;
+            }
+          }, 8000); // Update every 8 seconds
+
+          // Wait for the actual API response
+          const response = await responsePromise;
+          
+          // Stop the progress simulator
+          clearInterval(progressInterval);
+
+          if (!response.ok) {
+            throw new Error('Server error: ' + response.status);
+          }
+
+          // Step 5: Finalizing
+          setProgress(96);
+          setCurrentStep('✅ Finalizing your video...');
+
+          const data = await response.json();
+
+          if (!data.success || !data.videoUrl) {
+            throw new Error(data.message || 'Failed to generate video');
+          }
+
+          // Success!
+          setProgress(100);
+          setCurrentStep('🎉 Video ready!');
+
+          await new Promise(resolve => setTimeout(resolve, 800));
+
+          setIsProcessing(false);
+          setVideoUrl(data.videoUrl);
+
+          console.log('✅ Video ready:', data.videoUrl);
+          console.log('Video details:', data);
+
+        } catch (err) {
+          console.error('Error:', err);
+          setError(err.message || 'Something went wrong. Please try again.');
+          setIsProcessing(false);
+          setProgress(0);
+          setCurrentStep('');
+        }
+      };
+
+      const resetForm = () => {
+        setAmazonUrl('');
+        setSelectedStyle('');
+        setProgress(0);
+        setCurrentStep('');
+        setVideoUrl('');
+        setError('');
+      };
+
+      return React.createElement('div', { className: 'min-h-screen' },
+        // Header
+        React.createElement('header', { className: 'gradient-bg text-white py-4 px-6 sticky top-0 z-50' },
+          React.createElement('div', { className: 'max-w-7xl mx-auto flex items-center justify-between' },
+            React.createElement('div', { className: 'flex items-center gap-3' },
+              React.createElement('div', { 
+                className: 'flex items-center justify-center',
+                style: { width: '40px', height: '40px' }
+              },
+                // RetailReels Logo SVG
+                React.createElement('svg', { 
+                  viewBox: '0 0 100 100', 
+                  fill: 'none',
+                  style: { width: '100%', height: '100%' }
+                },
+                  // Film reel circle
+                  React.createElement('circle', { 
+                    cx: '50', 
+                    cy: '50', 
+                    r: '40', 
+                    fill: 'url(#gradient1)',
+                    stroke: '#fff',
+                    strokeWidth: '3'
+                  }),
+                  // Film reel holes
+                  React.createElement('circle', { cx: '50', cy: '30', r: '4', fill: '#fff' }),
+                  React.createElement('circle', { cx: '65', cy: '40', r: '4', fill: '#fff' }),
+                  React.createElement('circle', { cx: '65', cy: '60', r: '4', fill: '#fff' }),
+                  React.createElement('circle', { cx: '50', cy: '70', r: '4', fill: '#fff' }),
+                  React.createElement('circle', { cx: '35', cy: '60', r: '4', fill: '#fff' }),
+                  React.createElement('circle', { cx: '35', cy: '40', r: '4', fill: '#fff' }),
+                  // Play button in center
+                  React.createElement('path', { 
+                    d: 'M45 40 L60 50 L45 60 Z', 
+                    fill: '#fff'
+                  }),
+                  // Gradient definition
+                  React.createElement('defs', null,
+                    React.createElement('linearGradient', { id: 'gradient1', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+                      React.createElement('stop', { offset: '0%', style: { stopColor: '#FBBF24', stopOpacity: 1 } }),
+                      React.createElement('stop', { offset: '50%', style: { stopColor: '#F97316', stopOpacity: 1 } }),
+                      React.createElement('stop', { offset: '100%', style: { stopColor: '#EC4899', stopOpacity: 1 } })
+                    )
+                  )
+                )
+              ),
+              React.createElement('span', { 
+                className: 'font-display text-3xl bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500 bg-clip-text',
+                style: { 
+                  WebkitBackgroundClip: 'text', 
+                  WebkitTextFillColor: 'transparent',
+                  backgroundSize: '200% auto',
+                  animation: 'gradient-shift 3s ease infinite'
+                }
+              }, 'RetailReels')
+            ),
+            // Auth Section
+            user ? (
+              // Logged in: Show credits and sign out
+              React.createElement('div', { className: 'flex items-center gap-4' },
+                React.createElement('div', { className: 'glass px-4 py-2 rounded-xl' },
+                  React.createElement('span', { className: 'text-sm font-bold' }, 
+                    `${userProfile?.credits || 0} Credits`
+                  )
+                ),
+                React.createElement('button', { 
+                  onClick: handleSignOut,
+                  className: 'glass px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/20 transition-all'
+                }, 'Sign Out')
+              )
+            ) : (
+              // Not logged in: Show sign in button
+              React.createElement('button', { 
+                onClick: () => setShowAuth(true),
+                className: 'glass px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/20 transition-all'
+              }, 'Sign In')
+            )
+          )
+        ),
+
+        // Auth Modal
+        showAuth && React.createElement('div', { 
+          className: 'fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-6',
+          onClick: () => setShowAuth(false),
+          style: { animation: 'fadeIn 0.15s ease-out' }
+        },
+          React.createElement('div', { 
+            className: 'premium-card p-8 max-w-md w-full',
+            onClick: (e) => e.stopPropagation(),
+            style: { animation: 'slideUp 0.2s ease-out' }
+          },
+            React.createElement('div', { className: 'flex justify-between items-center mb-6' },
+              React.createElement('h2', { className: 'text-2xl font-bold text-gray-900' },
+                authMode === 'signin' ? 'Sign In' : 'Create Account'
+              ),
+              React.createElement('button', { 
+                onClick: () => setShowAuth(false),
+                className: 'text-gray-400 hover:text-gray-600'
+              },
+                React.createElement('svg', { className: 'w-6 h-6', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+                  React.createElement('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 2, d: 'M6 18L18 6M6 6l12 12' })
+                )
+              )
+            ),
+            
+            error && React.createElement('div', { className: 'mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm' },
+              error
+            ),
+            
+            React.createElement('form', { 
+              onSubmit: authMode === 'signin' ? handleSignIn : handleSignUp,
+              className: 'space-y-4'
+            },
+              React.createElement('div', null,
+                React.createElement('label', { className: 'block text-sm font-medium text-gray-700 mb-2' }, 'Email'),
+                React.createElement('input', {
+                  type: 'email',
+                  value: authEmail,
+                  onChange: (e) => setAuthEmail(e.target.value),
+                  required: true,
+                  className: 'premium-input w-full px-4 py-3 rounded-xl',
+                  placeholder: 'you@example.com'
+                })
+              ),
+              React.createElement('div', null,
+                React.createElement('label', { className: 'block text-sm font-medium text-gray-700 mb-2' }, 'Password'),
+                React.createElement('input', {
+                  type: 'password',
+                  value: authPassword,
+                  onChange: (e) => setAuthPassword(e.target.value),
+                  required: true,
+                  minLength: 6,
+                  className: 'premium-input w-full px-4 py-3 rounded-xl',
+                  placeholder: '••••••••'
+                })
+              ),
+              React.createElement('button', {
+                type: 'submit',
+                disabled: authLoading,
+                className: 'w-full btn-premium py-3 rounded-xl font-semibold transition-all disabled:opacity-50'
+              },
+                authLoading ? 'Processing...' : (authMode === 'signin' ? 'Sign In' : 'Create Account')
+              )
+            ),
+            
+            React.createElement('div', { className: 'mt-6 text-center' },
+              React.createElement('button', {
+                type: 'button',
+                onClick: () => {
+                  setAuthMode(authMode === 'signin' ? 'signup' : 'signin');
+                  setError('');
+                },
+                className: 'text-sm text-purple-600 hover:text-purple-700 font-medium'
+              },
+                authMode === 'signin' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'
+              )
+            ),
+            
+            authMode === 'signup' && React.createElement('div', { className: 'mt-4 p-3 bg-purple-50 border border-purple-200 rounded-lg' },
+              React.createElement('p', { className: 'text-xs text-gray-600 text-center' },
+                '🎁 New users get ',
+                React.createElement('strong', null, '50 free credits'),
+                ' to start!'
+              )
+            )
+          )
+        ),
+
+        // Hero Section
+        React.createElement('div', { className: 'mesh-gradient' },
+          React.createElement('div', { className: 'max-w-6xl mx-auto px-6 py-24 text-center' },
+            React.createElement('div', { className: 'inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-sm font-medium mb-8 fade-in-up delay-1 badge' },
+              React.createElement('span', { className: 'flex h-2 w-2' },
+                React.createElement('span', { className: 'animate-ping absolute inline-flex h-2 w-2 rounded-full bg-purple-400 opacity-75' }),
+                React.createElement('span', { className: 'relative inline-flex rounded-full h-2 w-2 bg-purple-500' })
+              ),
+              React.createElement('span', { className: 'bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-semibold' }, 'AI-Powered Video Platform')
+            ),
+            React.createElement('h1', { className: 'font-display text-6xl md:text-7xl lg:text-8xl mb-6 fade-in-up delay-2 leading-tight' },
+              React.createElement('span', { className: 'text-white' }, 'Amazon Product Videos'),
+              React.createElement('br'),
+              React.createElement('span', { 
+                className: 'bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 bg-clip-text text-transparent',
+                style: { WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }
+              }, 'in One Click')
+            ),
+            React.createElement('p', { className: 'text-xl md:text-2xl text-white max-w-3xl mx-auto mb-12 fade-in-up delay-3 leading-relaxed' },
+              'Transform any Amazon product into scroll-stopping video content. ',
+              React.createElement('span', { className: 'font-semibold text-white' }, 'No editing required.')
+            ),
+            React.createElement('div', { className: 'flex flex-wrap justify-center gap-8 text-sm fade-in-up delay-4' },
+              [
+                { label: 'Lightning Fast', sublabel: '< 2 min generation' },
+                { label: 'AI-Powered', sublabel: 'Kling AI 2.5' },
+                { label: 'Export Ready', sublabel: 'All formats' }
+              ].map((item, i) =>
+                React.createElement('div', { key: i, className: 'flex flex-col items-center' },
+                  React.createElement('div', { className: 'font-semibold text-white' }, item.label),
+                  React.createElement('div', { className: 'text-xs text-white/80 mt-1' }, item.sublabel)
+                )
+              )
+            )
+          )
+        ),
+
+        // Main Content
+        React.createElement('div', { className: 'max-w-5xl mx-auto px-6 pb-32 -mt-8' },
+          React.createElement('div', { className: 'premium-card p-10 md:p-14' },
+            !isProcessing && !videoUrl ? (
+              // Form
+              React.createElement('form', { onSubmit: handleSubmit, className: 'space-y-10' },
+                // URL Input
+                React.createElement('div', null,
+                  React.createElement('label', { className: 'flex items-center gap-2 text-sm font-semibold text-gray-900 mb-3' },
+                    React.createElement('svg', { className: 'w-4 h-4 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { fillRule: 'evenodd', d: 'M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z', clipRule: 'evenodd' })
+                    ),
+                    'Amazon Product URL'
+                  ),
+                  React.createElement('input', {
+                    type: 'text',
+                    value: amazonUrl,
+                    onChange: (e) => setAmazonUrl(e.target.value),
+                    placeholder: 'https://www.amazon.com/dp/B08N5WRWNW',
+                    className: 'premium-input w-full px-5 py-4 rounded-2xl text-base'
+                  })
+                ),
+
+                // Video Type Selection (NEW TABS)
+                React.createElement('div', null,
+                  React.createElement('label', { className: 'flex items-center gap-2 text-sm font-semibold text-gray-900 mb-4' },
+                    React.createElement('svg', { className: 'w-4 h-4 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { d: 'M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z' })
+                    ),
+                    'Choose Your Package'
+                  ),
+                  React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
+                    // Single Video Tab
+                    React.createElement('button', {
+                      type: 'button',
+                      onClick: () => setVideoType('single'),
+                      className: `tab-button ${videoType === 'single' ? 'active' : ''}`
+                    },
+                      React.createElement('div', { className: 'flex items-start justify-between mb-3' },
+                        React.createElement('div', { className: 'text-4xl' }, '🎬'),
+                        videoType === 'single' && React.createElement('svg', { className: 'w-6 h-6 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                          React.createElement('path', { fillRule: 'evenodd', d: 'M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z', clipRule: 'evenodd' })
+                        )
+                      ),
+                      React.createElement('h3', { className: 'font-bold text-gray-900 text-xl mb-2' }, 
+                        'Single Video',
+                        React.createElement('span', { className: 'tab-badge' }, 'Popular')
+                      ),
+                      React.createElement('p', { className: 'text-gray-600 text-sm mb-4 leading-relaxed' }, 
+                        'Perfect for testing or quick social posts. Choose one style and get your video in ~2.5 minutes.'
+                      ),
+                      React.createElement('div', { className: 'space-y-2' },
+                        [
+                          '✓ One video in your chosen style',
+                          '✓ ~2.5 min generation time',
+                          '✓ Ready for instant posting',
+                          '✓ Best for single campaigns'
+                        ].map((feature, i) =>
+                          React.createElement('div', { key: i, className: 'flex items-center gap-2 text-xs text-gray-700 font-medium' },
+                            feature
+                          )
+                        )
+                      ),
+                      React.createElement('div', { className: 'mt-6 pt-4 border-t border-gray-200' },
+                        React.createElement('div', { className: 'text-3xl font-bold text-purple-600' }, 
+                          (klingVersion === '2.5' ? '10' : '15') + ' Credits',
+                          React.createElement('span', { className: 'text-sm font-normal text-gray-500 ml-1' }, 'per video')
+                        ),
+                        klingVersion === '3.0' && React.createElement('p', { className: 'text-xs text-gray-500 mt-1' }, 
+                          '+5 credits for Kling 3.0 premium quality'
+                        )
+                      )
+                    ),
+
+                    // Full Ad Bundle Tab (DISABLED - Coming Soon)
+                    React.createElement('button', {
+                      type: 'button',
+                      disabled: true,
+                      className: `tab-button opacity-60 cursor-not-allowed`
+                    },
+                      React.createElement('div', { className: 'flex items-start justify-between mb-3' },
+                        React.createElement('div', { className: 'text-4xl grayscale' }, '📦'),
+                        React.createElement('span', { 
+                          className: 'px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold rounded-full'
+                        }, 'Coming Soon')
+                      ),
+                      React.createElement('h3', { className: 'font-bold text-gray-900 text-xl mb-2' }, 
+                        'Full Ad Video',
+                        React.createElement('span', { className: 'tab-badge', style: { background: 'linear-gradient(135deg, #7C3AED, #EC4899)' } }, 'Best Value')
+                      ),
+                      React.createElement('p', { className: 'text-gray-600 text-sm mb-4 leading-relaxed' }, 
+                        'One complete ad combining all 3 styles. Perfect for comprehensive product storytelling and maximum engagement.'
+                      ),
+                      React.createElement('div', { className: 'space-y-2' },
+                        [
+                          '✓ One full ad video (all styles combined)',
+                          '✓ ~8 min generation time',
+                          '✓ Complete storytelling arc',
+                          '✓ Maximum engagement potential'
+                        ].map((feature, i) =>
+                          React.createElement('div', { key: i, className: 'flex items-center gap-2 text-xs text-gray-700 font-medium' },
+                            feature
+                          )
+                        )
+                      ),
+                      React.createElement('div', { className: 'mt-6 pt-4 border-t border-gray-200' },
+                        React.createElement('div', null,
+                          React.createElement('span', { className: 'text-lg text-gray-400 line-through mr-2' }, 
+                            (klingVersion === '2.5' ? '30' : '45') + ' Credits'
+                          ),
+                          React.createElement('span', { className: 'text-3xl font-bold text-gray-400' }, 
+                            (klingVersion === '2.5' ? '20' : '30') + ' Credits',
+                            React.createElement('span', { className: 'text-sm font-normal text-gray-500 ml-1' }, 'complete ad')
+                          )
+                        ),
+                        klingVersion === '3.0' && React.createElement('p', { className: 'text-xs text-gray-500 mt-1' }, 
+                          '+10 credits for Kling 3.0 premium quality'
+                        )
+                      )
+                    )
+                  )
+                ),
+
+                // Kling AI Version Selection
+                React.createElement('div', null,
+                  React.createElement('label', { className: 'flex items-center gap-2 text-sm font-semibold text-gray-900 mb-4' },
+                    React.createElement('svg', { className: 'w-4 h-4 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { d: 'M13 7H7v6h6V7z' }),
+                      React.createElement('path', { fillRule: 'evenodd', d: 'M7 2a1 1 0 012 0v1h2V2a1 1 0 112 0v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9v1a1 1 0 11-2 0v-1H5a2 2 0 01-2-2v-2H2a1 1 0 110-2h1V9H2a1 1 0 010-2h1V5a2 2 0 012-2h2V2zM5 5h10v10H5V5z', clipRule: 'evenodd' })
+                    ),
+                    'AI Engine Quality'
+                  ),
+                  React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-5' },
+                    // Kling 2.5
+                    React.createElement('button', {
+                      type: 'button',
+                      onClick: () => setKlingVersion('2.5'),
+                      className: `style-card p-5 text-left ${klingVersion === '2.5' ? 'selected' : ''}`
+                    },
+                      React.createElement('div', { className: 'flex items-start justify-between mb-3' },
+                        React.createElement('div', { className: 'text-3xl' }, '⚡'),
+                        klingVersion === '2.5' && React.createElement('svg', { className: 'w-5 h-5 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                          React.createElement('path', { fillRule: 'evenodd', d: 'M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z', clipRule: 'evenodd' })
+                        )
+                      ),
+                      React.createElement('h3', { className: 'font-bold text-gray-900 mb-1 text-lg' }, 'Kling AI 2.5'),
+                      React.createElement('p', { className: 'text-green-600 font-medium text-xs mb-3' }, 'Standard Quality • Faster'),
+                      React.createElement('p', { className: 'text-gray-600 text-sm mb-4 leading-relaxed' }, 
+                        'High-quality video generation with balanced speed and quality. Perfect for most campaigns.'
+                      ),
+                      React.createElement('div', { className: 'space-y-1' },
+                        ['✓ ~2.5 min per video', '✓ 1080p HD resolution', '✓ Smooth motion', '✓ Standard pricing'].map((feature, i) =>
+                          React.createElement('div', { key: i, className: 'flex items-center gap-2 text-xs text-gray-500' },
+                            feature
+                          )
+                        )
+                      )
+                    ),
+
+                    // Kling 3.0
+                    React.createElement('button', {
+                      type: 'button',
+                      onClick: () => setKlingVersion('3.0'),
+                      className: `style-card p-5 text-left ${klingVersion === '3.0' ? 'selected' : ''}`
+                    },
+                      React.createElement('div', { className: 'flex items-start justify-between mb-3' },
+                        React.createElement('div', { className: 'text-3xl' }, '✨'),
+                        klingVersion === '3.0' && React.createElement('svg', { className: 'w-5 h-5 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                          React.createElement('path', { fillRule: 'evenodd', d: 'M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z', clipRule: 'evenodd' })
+                        )
+                      ),
+                      React.createElement('h3', { className: 'font-bold text-gray-900 mb-1 text-lg' }, 
+                        'Kling AI 3.0',
+                        React.createElement('span', { className: 'ml-2 px-2 py-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs rounded-full' }, 'Premium')
+                      ),
+                      React.createElement('p', { className: 'text-purple-600 font-medium text-xs mb-3' }, 'Ultra Quality • Best Results'),
+                      React.createElement('p', { className: 'text-gray-600 text-sm mb-4 leading-relaxed' }, 
+                        'Latest AI model with superior detail, realism, and cinematic quality. Worth the upgrade for premium campaigns.'
+                      ),
+                      React.createElement('div', { className: 'space-y-1' },
+                        ['✓ ~4 min per video', '✓ 4K UHD resolution', '✓ Ultra-smooth motion', '✓ +5 credits per video'].map((feature, i) =>
+                          React.createElement('div', { key: i, className: 'flex items-center gap-2 text-xs text-gray-500' },
+                            feature
+                          )
+                        )
+                      )
+                    )
+                  )
+                ),
+
+                // Full Bundle Preview (Only show if Bundle is selected)
+                videoType === 'bundle' && React.createElement('div', null,
+                  React.createElement('label', { className: 'flex items-center gap-2 text-sm font-semibold text-gray-900 mb-4' },
+                    React.createElement('svg', { className: 'w-4 h-4 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { fillRule: 'evenodd', d: 'M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z', clipRule: 'evenodd' })
+                    ),
+                    'Full Ad Structure — 3 Scenes in One Video'
+                  ),
+                  React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-5' },
+                    videoStyles.map((style, index) =>
+                      React.createElement('div', {
+                        key: style.id,
+                        className: 'rounded-2xl bg-white border-2 border-purple-200 p-5 transition-all duration-300 hover:shadow-lg'
+                      },
+                        React.createElement('div', { className: 'flex items-center justify-between mb-3' },
+                          React.createElement('div', { className: 'text-3xl' }, style.icon),
+                          React.createElement('div', { className: 'bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold' }, 
+                            `Scene ${index + 1}`
+                          )
+                        ),
+                        React.createElement('h3', { className: 'font-bold text-gray-900 mb-1 text-base' }, style.name),
+                        React.createElement('p', { className: 'text-purple-600 font-medium text-xs mb-3' }, style.tagline),
+                        
+                        // Example Video Player (changes based on Kling version)
+                        React.createElement('div', { className: 'mb-3 rounded-xl overflow-hidden bg-gray-900' },
+                          React.createElement('video', {
+                            src: klingVersion === '2.5' ? style.exampleVideoUrl_2_5 : style.exampleVideoUrl_3_0,
+                            autoPlay: true,
+                            muted: true,
+                            loop: true,
+                            playsInline: true,
+                            className: 'w-full h-36 object-cover',
+                            style: { aspectRatio: style.id === 'ugc' ? '9/16' : style.id === 'cinematic' ? '16/9' : '1/1' },
+                            poster: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23111827" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%239CA3AF" font-family="system-ui" font-size="14"%3EAd Scene ' + (index + 1) + '%3C/text%3E%3C/svg%3E'
+                          })
+                        ),
+                        React.createElement('div', { className: 'text-xs text-center text-purple-600 font-medium' }, 
+                          `Example: Kling ${klingVersion}`
+                        )
+                      )
+                    )
+                  ),
+                  React.createElement('div', { className: 'mt-6 p-4 bg-purple-50 rounded-xl border border-purple-200' },
+                    React.createElement('div', { className: 'flex items-start gap-3' },
+                      React.createElement('svg', { className: 'w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5', fill: 'currentColor', viewBox: '0 0 20 20' },
+                        React.createElement('path', { fillRule: 'evenodd', d: 'M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z', clipRule: 'evenodd' })
+                      ),
+                      React.createElement('div', null,
+                        React.createElement('p', { className: 'text-sm font-semibold text-gray-900 mb-1' }, 
+                          'One seamless video with 3 distinct scenes'
+                        ),
+                        React.createElement('p', { className: 'text-xs text-gray-600' }, 
+                          'Starts with UGC hook → transitions to cinematic showcase → ends with explainer CTA. Complete storytelling in one video.'
+                        )
+                      )
+                    )
+                  )
+                ),
+
+                // Style Selection (Only show if Single Video is selected)
+                videoType === 'single' && React.createElement('div', null,
+                  React.createElement('label', { className: 'flex items-center gap-2 text-sm font-semibold text-gray-900 mb-4' },
+                    React.createElement('svg', { className: 'w-4 h-4 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { fillRule: 'evenodd', d: 'M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z', clipRule: 'evenodd' })
+                    ),
+                    'Video Style'
+                  ),
+                  React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-5' },
+                    videoStyles.map((style) =>
+                      React.createElement('button', {
+                        key: style.id,
+                        type: 'button',
+                        onClick: () => setSelectedStyle(style.id),
+                        className: `style-card p-6 text-left ${selectedStyle === style.id ? 'selected' : ''}`
+                      },
+                        React.createElement('div', { className: 'flex items-start justify-between mb-4' },
+                          React.createElement('div', { className: 'text-4xl' }, style.icon),
+                          selectedStyle === style.id && React.createElement('svg', { className: 'w-5 h-5 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                            React.createElement('path', { fillRule: 'evenodd', d: 'M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z', clipRule: 'evenodd' })
+                          )
+                        ),
+                        React.createElement('h3', { className: 'font-bold text-gray-900 mb-1 text-lg' }, style.name),
+                        React.createElement('p', { className: 'text-purple-600 font-medium text-xs mb-3' }, style.tagline),
+                        React.createElement('p', { className: 'text-gray-600 text-sm mb-4 leading-relaxed' }, style.description),
+                        
+                        // Example Video Player (changes based on Kling version)
+                        React.createElement('div', { className: 'mb-4 rounded-xl overflow-hidden bg-gray-900' },
+                          React.createElement('video', {
+                            src: klingVersion === '2.5' ? style.exampleVideoUrl_2_5 : style.exampleVideoUrl_3_0,
+                            autoPlay: true,
+                            muted: true,
+                            loop: true,
+                            playsInline: true,
+                            className: 'w-full h-40 object-cover',
+                            style: { aspectRatio: style.id === 'ugc' ? '9/16' : style.id === 'cinematic' ? '16/9' : '1/1' },
+                            poster: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23111827" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" fill="%239CA3AF" font-family="system-ui" font-size="14"%3EExample Video%3C/text%3E%3C/svg%3E'
+                          })
+                        ),
+                        React.createElement('div', { className: 'text-xs text-center text-purple-600 font-medium mb-4' }, 
+                          `▶ Preview ${style.name} Style (Kling ${klingVersion})`
+                        ),
+                        
+                        React.createElement('div', { className: 'space-y-1' },
+                          style.features.map((feature, i) =>
+                            React.createElement('div', { key: i, className: 'flex items-center gap-2 text-xs text-gray-500' },
+                              React.createElement('svg', { className: 'w-3 h-3 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                                React.createElement('path', { fillRule: 'evenodd', d: 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z', clipRule: 'evenodd' })
+                              ),
+                              feature
+                            )
+                          )
+                        )
+                      )
+                    )
+                  )
+                ),
+
+                // Error Message
+                error && React.createElement('div', { className: 'p-5 bg-red-50 border border-red-200 rounded-2xl' },
+                  React.createElement('div', { className: 'flex items-center gap-3' },
+                    React.createElement('svg', { className: 'w-5 h-5 text-red-600 flex-shrink-0', fill: 'currentColor', viewBox: '0 0 20 20' },
+                      React.createElement('path', { fillRule: 'evenodd', d: 'M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z', clipRule: 'evenodd' })
+                    ),
+                    React.createElement('span', { className: 'text-red-800 text-sm font-medium' }, error)
+                  )
+                ),
+
+                // Submit Button
+                React.createElement('button', {
+                  type: 'submit',
+                  className: 'btn-premium w-full py-5 text-white font-semibold text-base rounded-2xl'
+                },
+                  'Generate Video →'
+                )
+              )
+            ) : isProcessing ? (
+              // Progress Display
+              React.createElement('div', { className: 'py-16 text-center' },
+                React.createElement('div', { className: 'inline-flex items-center justify-center w-28 h-28 rounded-3xl mb-8',
+                  style: { 
+                    background: 'linear-gradient(135deg, #5B4FFF 0%, #7C3AED 50%, #EC4899 100%)',
+                    boxShadow: '0 20px 40px -10px rgba(91, 79, 255, 0.4)'
+                  }
+                },
+                  React.createElement('div', { className: 'w-24 h-24 border-4 border-white border-t-transparent rounded-full spinner' })
+                ),
+                React.createElement('h2', { className: 'font-display text-4xl mb-4 text-gray-900' },
+                  'Creating Your Video'
+                ),
+                React.createElement('p', { className: 'text-gray-600 mb-12 text-lg' }, currentStep),
+                React.createElement('div', { className: 'max-w-md mx-auto mb-6' },
+                  React.createElement('div', { className: 'flex justify-between text-sm font-semibold text-gray-700 mb-3' },
+                    React.createElement('span', null, 'Progress'),
+                    React.createElement('span', null, `${progress}%`)
+                  ),
+                  React.createElement('div', { className: 'w-full h-3 bg-gray-200 rounded-full overflow-hidden' },
+                    React.createElement('div', {
+                      className: 'h-full progress-bar progress-glow transition-all duration-500 ease-out',
+                      style: { width: `${progress}%` }
+                    })
+                  )
+                ),
+                React.createElement('p', { className: 'text-sm text-gray-500' },
+                  'Estimated time: 2 min 30 sec'
+                )
+              )
+            ) : (
+              // Success - Video Ready
+              React.createElement('div', { className: 'py-16 text-center' },
+                React.createElement('div', { className: 'inline-flex items-center justify-center w-24 h-24 bg-green-100 rounded-3xl mb-8' },
+                  React.createElement('svg', { className: 'w-12 h-12 text-green-600', fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
+                    React.createElement('path', { strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 3, d: 'M5 13l4 4L19 7' })
+                  )
+                ),
+                React.createElement('h2', { className: 'font-display text-4xl mb-3 text-gray-900' },
+                  'Video Ready! 🎬'
+                ),
+                React.createElement('p', { className: 'text-gray-600 mb-10 text-lg' },
+                  `Your ${videoStyles.find(s => s.id === selectedStyle)?.name} video is ready to download`
+                ),
+                // Show the actual video player
+                React.createElement('div', { className: 'bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 mb-8 max-w-2xl mx-auto' },
+                  videoUrl ? React.createElement('video', {
+                    src: videoUrl,
+                    controls: true,
+                    autoPlay: true,
+                    loop: true,
+                    className: 'w-full rounded-xl shadow-2xl',
+                    style: { maxHeight: '500px' }
+                  }) : React.createElement('div', { className: 'aspect-video bg-gray-700 rounded-xl flex items-center justify-center' },
+                    React.createElement('p', { className: 'text-gray-400' }, 'Loading video...')
+                  )
+                ),
+                React.createElement('div', { className: 'flex flex-col sm:flex-row gap-4 justify-center' },
+                  React.createElement('a', { 
+                    href: videoUrl,
+                    download: true,
+                    className: 'btn-premium px-8 py-4 text-white font-semibold rounded-xl text-center inline-block'
+                  },
+                    '⬇ Download Video'
+                  ),
+                  React.createElement('button', {
+                    onClick: resetForm,
+                    className: 'px-8 py-4 bg-white text-gray-700 font-semibold rounded-xl border-2 border-gray-300 hover:border-purple-600 hover:text-purple-600 transition-all'
+                  },
+                    'Try Another Product'
+                  )
+                )
+              )
+            )
+          ),
+
+          // Features
+          React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-6 mt-20' },
+            [
+              { 
+                icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+                title: 'Lightning Fast Generation',
+                desc: 'Professional videos in under 90 seconds'
+              },
+              { 
+                icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+                title: 'Production Quality',
+                desc: 'Broadcast-ready 4K output with HDR'
+              },
+              { 
+                icon: 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',
+                title: 'Multi-Platform Export',
+                desc: 'Optimized for YouTube, TikTok, Instagram'
+              }
+            ].map((feature, i) =>
+              React.createElement('div', { 
+                key: i, 
+                className: 'feature-card bg-white p-8 rounded-2xl border border-gray-200'
+              },
+                React.createElement('div', { className: 'icon-container inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-5' },
+                  React.createElement('svg', { className: 'w-7 h-7 text-purple-600', fill: 'currentColor', viewBox: '0 0 20 20' },
+                    React.createElement('path', { d: feature.icon, fillRule: 'evenodd', clipRule: 'evenodd' })
+                  )
+                ),
+                React.createElement('h3', { className: 'font-bold text-gray-900 mb-2 text-lg' }, feature.title),
+                React.createElement('p', { className: 'text-gray-600 text-sm leading-relaxed' }, feature.desc)
+              )
+            )
+          )
+        ),
+
+        // Footer
+        React.createElement('footer', { className: 'bg-gray-950 text-white py-16' },
+          React.createElement('div', { className: 'max-w-6xl mx-auto px-6 text-center' },
+            React.createElement('div', { className: 'font-display text-2xl mb-4' }, 'RetailReels'),
+            React.createElement('p', { className: 'text-gray-400 mb-8 max-w-md mx-auto' }, 
+              'Professional video generation powered by advanced AI. Transform your product marketing today.'
+            ),
+            React.createElement('p', { className: 'text-gray-600 text-sm' }, '© 2024 RetailReels. All rights reserved.')
+          )
+        )
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('app'));
+    root.render(React.createElement(VideoForge));
+  </script>
+</body>
+</html>
